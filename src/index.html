@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>selectorrefs – $(), $$(), and $.* Selectors for HTML IDREF Attributes</title>
+  <meta name="description" content="Use CSS selectors ($() / $$()) and relative traversal chains ($.next, $.prev, $.closest(), $.find()) inside standard HTML IDREF attributes — no manual IDs required.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://selectorrefs.netlify.app/">
+  <meta property="og:title" content="selectorrefs – $(), $$(), and $.* Selectors for HTML IDREF Attributes">
+  <meta property="og:description" content="Use CSS selectors and relative traversal chains inside HTML IDREF attributes via $(), $$(), $.*, and $$.* — no manual IDs required.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="selectorrefs – $(), $$(), and $.* Selectors for HTML IDREF Attributes">
+  <meta name="twitter:description" content="Use $(), $$(), and $.* traversal helpers in for, popovertarget, commandfor, aria-*, and more.">
+  <meta name="twitter:creator" content="@bramus">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/selectorrefs/index.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div class="title-group">
+          <h1><span class="title-tag">selectorrefs</span></h1>
+        </div>
+        <div class="header-actions">
+          <a href="https://github.com/bramus/selectorrefs" class="github-btn" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">
+            <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://npmjs.com/package/selectorrefs" class="npm-btn" target="_blank" rel="noopener noreferrer" aria-label="View on npm">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z" />
+            </svg>
+            <span>npm</span>
+          </a>
+          <a href="https://brm.us/selectorrefs" class="bramus-btn" target="_blank" rel="noopener noreferrer" aria-label="View on Bram.us">
+            <svg viewBox="0 0 512 512" width="18" height="18" fill="currentColor" aria-hidden="true" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+              <g transform="matrix(40.351015,0,0,40.351015,-5606.811399,-9461.44514)">
+                <g>
+                  <g transform="matrix(12,0,0,12,139.734717,245.11188)">
+                    <path d="M0.081,-0.472C0.054,-0.483 0.031,-0.498 0.013,-0.519C-0.005,-0.539 -0.019,-0.562 -0.03,-0.59C-0.024,-0.607 -0.013,-0.622 0.001,-0.634C0.015,-0.646 0.031,-0.657 0.049,-0.665C0.067,-0.674 0.086,-0.68 0.106,-0.686C0.127,-0.691 0.146,-0.695 0.165,-0.699C0.169,-0.698 0.171,-0.698 0.171,-0.699C0.171,-0.701 0.173,-0.7 0.176,-0.697C0.199,-0.704 0.226,-0.711 0.257,-0.718C0.287,-0.725 0.32,-0.728 0.354,-0.726C0.359,-0.728 0.365,-0.73 0.371,-0.73C0.378,-0.73 0.406,-0.731 0.412,-0.731C0.419,-0.731 0.424,-0.732 0.429,-0.734C0.433,-0.73 0.438,-0.727 0.446,-0.726C0.454,-0.725 0.462,-0.722 0.471,-0.716C0.473,-0.715 0.473,-0.716 0.471,-0.719C0.468,-0.722 0.468,-0.724 0.472,-0.726C0.48,-0.726 0.488,-0.724 0.494,-0.72C0.501,-0.716 0.507,-0.711 0.512,-0.707C0.518,-0.702 0.523,-0.697 0.528,-0.693C0.533,-0.689 0.538,-0.688 0.544,-0.688C0.55,-0.68 0.557,-0.674 0.565,-0.667C0.573,-0.661 0.581,-0.655 0.588,-0.648C0.596,-0.642 0.602,-0.635 0.607,-0.627C0.612,-0.619 0.614,-0.61 0.614,-0.601C0.614,-0.597 0.615,-0.594 0.618,-0.594C0.621,-0.593 0.624,-0.591 0.625,-0.588C0.626,-0.564 0.622,-0.543 0.614,-0.525C0.606,-0.508 0.595,-0.492 0.583,-0.477C0.571,-0.462 0.557,-0.449 0.543,-0.436C0.529,-0.423 0.517,-0.409 0.505,-0.394C0.513,-0.384 0.522,-0.375 0.532,-0.367C0.542,-0.359 0.552,-0.351 0.562,-0.343C0.573,-0.335 0.583,-0.327 0.592,-0.318C0.602,-0.309 0.61,-0.299 0.616,-0.288C0.618,-0.284 0.622,-0.282 0.629,-0.28C0.631,-0.272 0.634,-0.264 0.637,-0.256C0.641,-0.248 0.644,-0.24 0.647,-0.233C0.651,-0.225 0.653,-0.219 0.653,-0.213C0.654,-0.207 0.652,-0.202 0.648,-0.198C0.653,-0.196 0.656,-0.192 0.656,-0.186C0.657,-0.181 0.657,-0.176 0.656,-0.173C0.642,-0.155 0.632,-0.143 0.627,-0.136C0.622,-0.129 0.618,-0.123 0.615,-0.12C0.613,-0.117 0.61,-0.114 0.607,-0.111C0.605,-0.109 0.599,-0.104 0.59,-0.096C0.555,-0.075 0.519,-0.056 0.482,-0.04C0.444,-0.023 0.406,-0.012 0.365,-0.006C0.362,-0.001 0.357,0.002 0.351,0.005C0.345,0.008 0.338,0.011 0.33,0.013C0.322,0.015 0.314,0.016 0.305,0.018C0.296,0.019 0.288,0.02 0.281,0.021C0.278,0.02 0.276,0.018 0.276,0.015C0.276,0.012 0.274,0.01 0.271,0.009C0.27,0.017 0.266,0.021 0.26,0.021C0.254,0.021 0.246,0.02 0.237,0.017C0.228,0.013 0.219,0.009 0.209,0.003C0.199,-0.003 0.191,-0.008 0.184,-0.014C0.18,-0.008 0.176,-0.002 0.171,0.005C0.167,0.011 0.161,0.016 0.156,0.019C0.147,0.017 0.14,0.016 0.136,0.016C0.132,0.015 0.128,0.017 0.124,0.021C0.119,0.018 0.115,0.015 0.112,0.012C0.11,0.009 0.107,0.006 0.104,0.003C0.102,0 0.099,-0.002 0.096,-0.004C0.092,-0.007 0.088,-0.009 0.081,-0.011C0.082,-0.014 0.081,-0.019 0.078,-0.026C0.075,-0.033 0.07,-0.037 0.064,-0.038C0.068,-0.043 0.066,-0.05 0.061,-0.058C0.055,-0.066 0.05,-0.076 0.047,-0.086C0.048,-0.09 0.048,-0.095 0.048,-0.1C0.049,-0.105 0.049,-0.11 0.05,-0.114C0.051,-0.118 0.053,-0.122 0.055,-0.125C0.057,-0.128 0.06,-0.131 0.064,-0.132C0.064,-0.14 0.061,-0.148 0.057,-0.156C0.062,-0.161 0.066,-0.167 0.068,-0.173C0.07,-0.18 0.072,-0.187 0.074,-0.194C0.075,-0.201 0.077,-0.208 0.08,-0.215C0.083,-0.222 0.087,-0.228 0.093,-0.232C0.091,-0.234 0.09,-0.236 0.089,-0.237C0.088,-0.239 0.087,-0.241 0.087,-0.244C0.097,-0.26 0.104,-0.274 0.107,-0.286C0.111,-0.297 0.114,-0.308 0.117,-0.319C0.119,-0.33 0.121,-0.341 0.124,-0.354C0.127,-0.366 0.132,-0.382 0.14,-0.4C0.139,-0.412 0.14,-0.423 0.144,-0.432C0.147,-0.441 0.15,-0.45 0.154,-0.458C0.157,-0.467 0.16,-0.477 0.162,-0.486C0.164,-0.496 0.164,-0.507 0.161,-0.521C0.15,-0.519 0.142,-0.515 0.137,-0.509C0.132,-0.502 0.129,-0.493 0.128,-0.482C0.122,-0.477 0.115,-0.475 0.105,-0.475C0.096,-0.475 0.088,-0.474 0.081,-0.472ZM0.511,-0.283C0.486,-0.297 0.463,-0.305 0.443,-0.308C0.422,-0.31 0.403,-0.31 0.384,-0.307C0.366,-0.304 0.348,-0.3 0.331,-0.295C0.314,-0.29 0.297,-0.286 0.28,-0.283C0.272,-0.261 0.263,-0.237 0.254,-0.21C0.245,-0.183 0.236,-0.157 0.228,-0.132C0.251,-0.135 0.272,-0.14 0.292,-0.146C0.312,-0.153 0.33,-0.16 0.349,-0.168C0.367,-0.177 0.385,-0.185 0.402,-0.193C0.42,-0.201 0.438,-0.209 0.457,-0.216C0.459,-0.224 0.463,-0.23 0.47,-0.234C0.476,-0.239 0.483,-0.243 0.489,-0.248C0.496,-0.252 0.501,-0.257 0.506,-0.262C0.51,-0.267 0.512,-0.274 0.511,-0.283ZM0.442,-0.589C0.402,-0.59 0.362,-0.587 0.323,-0.578C0.284,-0.57 0.251,-0.557 0.225,-0.541C0.238,-0.53 0.251,-0.52 0.265,-0.512C0.279,-0.503 0.29,-0.492 0.297,-0.478C0.328,-0.49 0.355,-0.506 0.379,-0.525C0.402,-0.544 0.424,-0.565 0.442,-0.589Z" style="fill-rule:nonzero;" />
+                  </g>
+                  <g transform="matrix(12,0,0,12,147.972999,245.11188)">
+                    <path d="M0.27,-0.672C0.27,-0.666 0.269,-0.659 0.267,-0.65C0.265,-0.642 0.264,-0.633 0.263,-0.625C0.261,-0.617 0.261,-0.609 0.262,-0.602C0.262,-0.595 0.265,-0.591 0.271,-0.589C0.259,-0.554 0.251,-0.525 0.247,-0.502C0.242,-0.479 0.239,-0.456 0.236,-0.435C0.233,-0.414 0.229,-0.392 0.225,-0.368C0.22,-0.345 0.212,-0.316 0.2,-0.282C0.193,-0.261 0.184,-0.247 0.174,-0.239C0.163,-0.231 0.152,-0.227 0.141,-0.227C0.129,-0.227 0.117,-0.23 0.104,-0.236C0.092,-0.243 0.081,-0.25 0.07,-0.258C0.068,-0.27 0.068,-0.285 0.07,-0.303C0.071,-0.321 0.074,-0.34 0.076,-0.359C0.079,-0.379 0.081,-0.398 0.084,-0.416C0.087,-0.433 0.089,-0.449 0.09,-0.461C0.096,-0.468 0.101,-0.474 0.104,-0.479C0.106,-0.483 0.108,-0.488 0.109,-0.493C0.11,-0.498 0.111,-0.505 0.111,-0.513C0.112,-0.521 0.114,-0.532 0.116,-0.546C0.118,-0.553 0.117,-0.559 0.115,-0.565C0.112,-0.57 0.112,-0.576 0.113,-0.581C0.115,-0.584 0.117,-0.586 0.12,-0.587C0.123,-0.588 0.124,-0.59 0.125,-0.594C0.128,-0.602 0.128,-0.609 0.127,-0.614C0.126,-0.619 0.127,-0.625 0.13,-0.632C0.133,-0.637 0.137,-0.645 0.142,-0.657C0.147,-0.668 0.149,-0.68 0.147,-0.692C0.153,-0.697 0.159,-0.702 0.164,-0.708C0.169,-0.714 0.175,-0.719 0.18,-0.724C0.186,-0.729 0.192,-0.733 0.199,-0.736C0.206,-0.74 0.214,-0.741 0.224,-0.741C0.229,-0.734 0.233,-0.727 0.235,-0.721C0.238,-0.714 0.24,-0.708 0.243,-0.702C0.245,-0.696 0.248,-0.691 0.252,-0.686C0.256,-0.68 0.262,-0.676 0.27,-0.672ZM0.173,-0.116C0.174,-0.111 0.175,-0.106 0.176,-0.102C0.176,-0.097 0.177,-0.092 0.178,-0.087C0.174,-0.073 0.17,-0.061 0.165,-0.05C0.163,-0.045 0.162,-0.042 0.161,-0.041C0.16,-0.04 0.16,-0.039 0.16,-0.038C0.16,-0.037 0.16,-0.037 0.161,-0.036C0.162,-0.035 0.162,-0.032 0.162,-0.027L0.157,-0.016C0.154,-0.011 0.15,-0.007 0.146,-0.005C0.142,-0.002 0.129,0.004 0.126,0.005C0.124,0.006 0.122,0.007 0.121,0.009L0.118,0.021L0.104,0.022C0.094,0.025 0.085,0.026 0.076,0.026L0.065,0.026C0.058,0.019 0.051,0.014 0.047,0.01C0.042,0.006 0.037,0.002 0.031,-0.001C0.024,-0.013 0.02,-0.024 0.019,-0.033C0.017,-0.042 0.016,-0.047 0.014,-0.05L0,-0.063L0.012,-0.072L0,-0.091C0.008,-0.097 0.014,-0.101 0.018,-0.104C0.021,-0.106 0.025,-0.109 0.028,-0.112C0.031,-0.115 0.034,-0.118 0.037,-0.123C0.04,-0.128 0.062,-0.158 0.062,-0.158L0.073,-0.151C0.076,-0.149 0.083,-0.148 0.091,-0.146C0.1,-0.144 0.108,-0.143 0.114,-0.142C0.125,-0.138 0.135,-0.136 0.145,-0.134C0.155,-0.133 0.163,-0.129 0.169,-0.124L0.173,-0.116Z" style="fill-rule:nonzero;" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <span>Bram.us</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="description">
+        Use CSS selectors (<code>$()</code> / <code>$$()</code>) and chainable relative traversal helpers (<code>$.next</code>, <code>$.prev</code>, <code>$.closest()</code>, <code>$.find()</code>) directly inside existing HTML &amp; ARIA IDREF attributes. Write <code>for="$(+ input)"</code>, <code>popovertarget="$.next"</code>, <code>commandfor="$.closest(dialog)"</code>, or <code>aria-labelledby="$.self $.prev(p)"</code> without inventing manual <code>id</code>s.
+      </p>
+
+      <!-- Dynamic Polyfill Status Banner -->
+      <div id="api-banner" class="api-banner"></div>
+    </header>
+
+    <div class="page-layout">
+      <!-- Sidenav / Scrollspy -->
+      <aside class="sidebar">
+        <nav class="sidenav" aria-label="Table of contents">
+          <div class="sidenav-title">Documentation</div>
+          <ul class="sidenav-list">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#selectors">$(), $$() &amp; $.* Syntax</a></li>
+            <li><a href="#supported-attributes">Supported Attributes</a></li>
+            <li><a href="#reactivity">Reactivity &amp; Shadow DOM</a></li>
+            <li><a href="#javascript-api">JavaScript API</a></li>
+            <li class="sidenav-divider">Examples</li>
+            <li><a href="#playground">1. Selector Playground</a></li>
+            <li><a href="#example-forms">2. Forms, Datalists &amp; Chaining</a></li>
+            <li><a href="#example-popovers">3. Popovers</a></li>
+            <li><a href="#example-invokers">4. Invokers &amp; Dialogs</a></li>
+            <li><a href="#example-tables">5. Tables &amp; Relative Traversal</a></li>
+            <li><a href="#example-aria">6. ARIA &amp; Mixed IDREFS</a></li>
+            <li><a href="#example-dynamic">7. Dynamic &amp; Shadow DOM</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Overview Section -->
+        <section id="overview">
+          <h2>Overview</h2>
+          <p class="section-desc">
+            HTML attributes like <code>for</code>, <code>popovertarget</code>, <code>commandfor</code>, <code>list</code>, and <code>aria-describedby</code> require static <strong>IDREFs</strong>—forcing you to wire up unique <code>id</code>s on every target element. With <strong>selectorrefs</strong>, use pure CSS selectors via <code>$()</code> / <code>$$()</code> or DOM traversal helpers via <code>$.*</code> / <code>$$.*</code> right inside the standard attribute—zero new HTML attributes required.
+          </p>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Live Demonstration</span>
+              <span class="card-meta">Click any label to focus its input</span>
+            </div>
+
+            <form id="overview-form" class="demo-no-submit">
+              <div class="demo-form-grid">
+                <div class="field-group">
+                  <label for="$(+ input)">First Name:</label>
+                  <input type="text" name="firstname" autocomplete="given-name" placeholder="Jane">
+                </div>
+                <div class="field-group">
+                  <label for="$(+ input)">Last Name:</label>
+                  <input type="text" name="lastname" autocomplete="family-name" placeholder="Doe">
+                </div>
+                <div class="field-group">
+                  <label for="$(+ input)">Email Address:</label>
+                  <input type="email" name="email" autocomplete="email" placeholder="jane@example.com">
+                </div>
+              </div>
+              <div class="inline-check-row">
+                <input type="checkbox" name="newsletter">
+                <label for="$.prev(input)">Subscribe to updates (uses <code>for="$.prev(input)"</code>)</label>
+              </div>
+            </form>
+
+            <div class="inspector-label">Authored HTML vs. Live Resolved DOM</div>
+            <div class="compare-grid">
+              <div class="compare-panel">
+                <div class="compare-panel-title">Authored Markup (No IDs)</div>
+                <div class="code-block">
+                  <pre><code>&lt;label for="$(+ input)"&gt;First Name:&lt;/label&gt;
+&lt;input type="text" name="firstname"&gt;
+
+&lt;input type="checkbox" name="newsletter"&gt;
+&lt;label for="$.prev(input)"&gt;Subscribe to updates&lt;/label&gt;</code></pre>
+                </div>
+              </div>
+              <div class="compare-panel is-good">
+                <div class="compare-panel-title">Live DOM After Polyfill</div>
+                <pre id="overview-dom-output" class="inspector-box" style="margin-top: 0;"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works">
+          <h2>How It Works</h2>
+          <p class="section-desc">
+            <code>$()</code> and <code>$$()</code> stay pure CSS selectors (with <code>$0</code> and leading combinators <code>+</code>, <code>~</code>, <code>&gt;</code>), while <code>$.*</code> and <code>$$.*</code> provide clean, chainable DOM traversal helpers (<code>$.next</code>, <code>$.prev</code>, <code>$.closest()</code>, <code>$.find()</code>, <code>$.parent</code>, <code>$.self</code>).
+          </p>
+
+          <div class="card" style="padding: 1rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" width="100%" height="100%" role="img" aria-label="Diagram showing how selectorrefs resolves $(), $$(), $.*, and $$.* expressions inside HTML IDREF attributes">
+              <rect fill="#f8fafc" x="0" y="0" width="1100" height="360" rx="12" />
+
+              <!-- Row 1 -->
+              <rect fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" x="28" y="28" width="440" height="136" rx="10" />
+              <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="48" y="54">CSS SELECTOR REF</text>
+              <rect fill="#eff6ff" stroke="#2563eb" stroke-width="1.25" x="342" y="37" width="106" height="24" rx="12" />
+              <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" x="395" y="53" text-anchor="middle" fill="#2563eb">$() / $$()</text>
+              <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="48" y="96">
+                <tspan fill="#2563eb" font-weight="600">&lt;label</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">for</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"$(+ input)"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan><tspan>First Name:</tspan><tspan fill="#2563eb" font-weight="600">&lt;/label&gt;</tspan>
+              </text>
+              <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="48" y="130">
+                <tspan fill="#2563eb" font-weight="600">&lt;input</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">type</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"text"</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">name</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"firstname"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan>
+              </text>
+
+              <line stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" x1="486" y1="96" x2="554" y2="96" />
+              <polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="544,86 556,96 544,106" />
+              <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="520" y="76" text-anchor="middle">POLYFILL</text>
+
+              <rect fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" x="574" y="28" width="498" height="136" rx="10" />
+              <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="594" y="54">RESOLVED LIVE DOM</text>
+              <rect fill="#ecfdf5" stroke="#059669" stroke-width="1.25" x="954" y="37" width="98" height="24" rx="12" />
+              <text font-family="system-ui, sans-serif" font-size="12" font-weight="700" x="1003" y="53" text-anchor="middle" fill="#059669">Resolved</text>
+              <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="594" y="96">
+                <tspan fill="#2563eb" font-weight="600">&lt;label</tspan><tspan> </tspan><tspan fill="#d97706" font-weight="700">for="sr-1"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan><tspan>First Name:</tspan><tspan fill="#2563eb" font-weight="600">&lt;/label&gt;</tspan>
+              </text>
+              <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="594" y="130">
+                <tspan fill="#2563eb" font-weight="600">&lt;input</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">type</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"text"</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">name</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"firstname"</tspan><tspan> </tspan><tspan fill="#d97706" font-weight="700">id="sr-1"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan>
+              </text>
+              <path fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5 4" d="M 692 102 C 692 114, 932 110, 932 118" />
+
+              <!-- Row 2 -->
+              <rect fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" x="28" y="196" width="440" height="136" rx="10" />
+              <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="48" y="222">TRAVERSAL HELPERS &amp; CHAINING</text>
+              <rect fill="#fffbeb" stroke="#d97706" stroke-width="1.25" x="342" y="205" width="106" height="24" rx="12" />
+              <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" x="395" y="221" text-anchor="middle" fill="#d97706">$.* / $$.*</text>
+              <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="48" y="264">
+                <tspan fill="#2563eb" font-weight="600">&lt;button</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">popovertarget</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"$.next"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan><tspan>Menu</tspan><tspan fill="#2563eb" font-weight="600">&lt;/button&gt;</tspan>
+              </text>
+              <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="48" y="298">
+                <tspan fill="#2563eb" font-weight="600">&lt;output</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">for</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"$$.closest(form).find(input)"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan>
+              </text>
+
+              <line stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" x1="486" y1="264" x2="554" y2="264" />
+              <polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="544,254 556,264 544,274" />
+              <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="520" y="244" text-anchor="middle">POLYFILL</text>
+
+              <rect fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" x="574" y="196" width="498" height="136" rx="10" />
+              <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="594" y="222">RESOLVED LIVE DOM</text>
+              <rect fill="#ecfdf5" stroke="#059669" stroke-width="1.25" x="954" y="205" width="98" height="24" rx="12" />
+              <text font-family="system-ui, sans-serif" font-size="12" font-weight="700" x="1003" y="221" text-anchor="middle" fill="#059669">Resolved</text>
+              <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="594" y="264">
+                <tspan fill="#2563eb" font-weight="600">&lt;button</tspan><tspan> </tspan><tspan fill="#d97706" font-weight="700">popovertarget="sr-2"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan><tspan>Menu</tspan><tspan fill="#2563eb" font-weight="600">&lt;/button&gt;</tspan>
+              </text>
+              <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="594" y="298">
+                <tspan fill="#2563eb" font-weight="600">&lt;output</tspan><tspan> </tspan><tspan fill="#d97706" font-weight="700">for="sr-3 sr-4"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan><tspan>42</tspan><tspan fill="#2563eb" font-weight="600">&lt;/output&gt;</tspan>
+              </text>
+            </svg>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-item">
+              <h3>🎯 Zero New HTML Attributes</h3>
+              <p>Keep using standard <code>for</code>, <code>popovertarget</code>, <code>commandfor</code>, <code>list</code>, <code>form</code>, <code>headers</code>, and <code>aria-*</code> attributes directly.</p>
+            </div>
+            <div class="feature-item">
+              <h3>🧩 Pure CSS <code>$()</code> &amp; <code>$$()</code></h3>
+              <p>No magic keywords mixed into CSS grammar: <code>$()</code> matches one element (with comma fallbacks), <code>$$()</code> matches all elements, with <code>$0</code> and leading combinators <code>+</code>, <code>~</code>, <code>&gt;</code>.</p>
+            </div>
+            <div class="feature-item">
+              <h3>🧭 Chainable <code>$.*</code> &amp; <code>$$.*</code></h3>
+              <p>Use <code>$.next</code>, <code>$.next(sel)</code>, <code>$.prev</code>, <code>$.prev(sel)</code>, <code>$.closest(sel)</code>, <code>$.find(sel)</code>, <code>$.parent</code>, <code>$.self</code>—and chain them like <code>$.closest(.field).find(input)</code>.</p>
+            </div>
+            <div class="feature-item">
+              <h3>🔀 Single vs. Multi Match</h3>
+              <p>Use <code>$()</code> / <code>$.*</code> for a single target and <code>$$()</code> / <code>$$.*</code> (or <code>.findAll()</code>) for multi-IDREF attributes like <code>&lt;output for&gt;</code> and <code>aria-describedby</code>.</p>
+            </div>
+            <div class="feature-item">
+              <h3>🛡️ Backwards Compatible</h3>
+              <p>Plain IDs (including tag-name IDs like <code>for="search"</code> and React 18 <code>useId()</code> IDs like <code>for=":r0:"</code>) are untouched. Mix static IDs with <code>$()</code> / <code>$.*</code> freely.</p>
+            </div>
+            <div class="feature-item">
+              <h3>⚡ Fast Querying &amp; Shadow DOM</h3>
+              <p>Discovers elements natively via <code>[attr*="$("]</code> and <code>[attr*="$."]</code>, preserves templates in a <code>WeakMap</code> across mutations, and supports Shadow DOM via <code>observe(shadowRoot)</code>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Installation Section -->
+        <section id="installation">
+          <h2>Installation &amp; Setup</h2>
+          <p class="section-desc">Install via npm or import directly as an ES module. Importing <code>selectorrefs</code> automatically observes <code>document</code>.</p>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">npm</span>
+            </div>
+            <div class="code-block">
+              <pre><code>npm install selectorrefs</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">ES Module Import</span>
+            </div>
+            <div class="code-block">
+              <pre><code>import 'selectorrefs';
+// All $(), $$(), $.*, and $$.* expressions in IDREF attributes are now resolved!</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">HTML Script Tag (ESM)</span>
+            </div>
+            <div class="code-block">
+              <pre><code>&lt;script type="module" src="https://esm.sh/selectorrefs"&gt;&lt;/script&gt;</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Syntax Reference Section -->
+        <section id="selectors">
+          <h2><code>$()</code>, <code>$$()</code> &amp; <code>$.*</code> Syntax</h2>
+          <p class="section-desc">
+            Use <code>$()</code> / <code>$$()</code> for CSS selectors (including leading combinators and <code>$0</code>), and <code>$.*</code> / <code>$$.*</code> for DOM traversal and chaining. In multi-IDREF attributes, combine multiple tokens—and static IDs—separated by spaces.
+          </p>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">CSS Selector Refs (<code>$()</code> &amp; <code>$$()</code>)</span>
+            </div>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Expression</th>
+                    <th scope="col">Resolves To</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>$(#foo)</code></td>
+                    <td>The element with <code>id="foo"</code> (or any standard CSS selector such as <code>$(.card input)</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>$($0)</code></td>
+                    <td>Self — the element carrying the attribute</td>
+                  </tr>
+                  <tr>
+                    <td><code>$(+ *)</code> / <code>$(+ input)</code></td>
+                    <td>Immediate next sibling element (or next sibling matching <code>input</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>$(~ tr)</code></td>
+                    <td>Next following sibling <code>&lt;tr&gt;</code> element (<code>$0 ~ tr</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>$(&gt; span)</code></td>
+                    <td>First direct child <code>&lt;span&gt;</code> element (<code>:scope &gt; span</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>$(:has(+ $0))</code></td>
+                    <td>Immediate previous sibling element using CSS <code>:has()</code> and <code>$0</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>$(tr:has(~ $0))</code></td>
+                    <td>Closest preceding sibling <code>&lt;tr&gt;</code> element using CSS <code>:has()</code> and <code>$0</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>$(+ input, + select)</code></td>
+                    <td>Fallback chain — resolves to the first matching selector</td>
+                  </tr>
+                  <tr>
+                    <td><code>$$(&lt;selector&gt;)</code></td>
+                    <td>All matching elements joined as space-separated IDs (e.g. <code>$$(~ tr)</code>, <code>$$(form:has($0) input)</code>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Traversal Helpers &amp; Chaining (<code>$.*</code> &amp; <code>$$.*</code>)</span>
+            </div>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Expression</th>
+                    <th scope="col">Resolves To</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>$.self</code></td>
+                    <td>Self (the element carrying the attribute)</td>
+                  </tr>
+                  <tr>
+                    <td><code>$.parent</code> / <code>$$.parent</code></td>
+                    <td>Parent element (<code>el.parentElement</code>) / all ancestor elements</td>
+                  </tr>
+                  <tr>
+                    <td><code>$.next</code> / <code>$$.next</code></td>
+                    <td>Immediate next sibling (<code>el.nextElementSibling</code>) / all following sibling elements</td>
+                  </tr>
+                  <tr>
+                    <td><code>$.next(tr)</code> / <code>$$.next(tr)</code></td>
+                    <td>Next / all following <code>&lt;tr&gt;</code> elements in document order (excluding descendants of self)</td>
+                  </tr>
+                  <tr>
+                    <td><code>$.prev</code> / <code>$$.prev</code></td>
+                    <td>Immediate previous sibling (<code>el.previousElementSibling</code>) / all preceding sibling elements</td>
+                  </tr>
+                  <tr>
+                    <td><code>$.prev(tr)</code> / <code>$$.prev(tr)</code></td>
+                    <td>Closest preceding / all preceding <code>&lt;tr&gt;</code> elements in document order (excluding ancestors of self)</td>
+                  </tr>
+                  <tr>
+                    <td><code>$.closest(dialog)</code></td>
+                    <td>Nearest matching ancestor or self (<code>el.closest('dialog')</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>$.find(input)</code> / <code>$$.find(input)</code></td>
+                    <td>First descendant (<code>el.querySelector</code>) / all descendants (<code>el.querySelectorAll</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>$.closest(.field).find(input)</code></td>
+                    <td>Chained traversal — walks each step in sequence (also supports <code>.findAll()</code>, <code>$.next.next</code>, <code>$.parent.next</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>$$.closest(form).find(input)</code></td>
+                    <td>Multi-match chain — collects all matching inputs inside the closest <code>&lt;form&gt;</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout">
+              <strong>Sibling vs. Document-Order Traversal:</strong> CSS sibling combinators (<code>$(~ tr)</code>, <code>$(tr:has(~ $0))</code>) operate strictly on siblings sharing the same parent. <code>$.next(sel)</code> and <code>$.prev(sel)</code> scan forward or backward across the root in <em>document order</em>, allowing targets to cross wrapper elements.
+            </div>
+          </div>
+        </section>
+
+        <!-- Supported Attributes Section -->
+        <section id="supported-attributes">
+          <h2>Supported Attributes</h2>
+          <p class="section-desc">
+            <code>selectorrefs</code> automatically watches all standard HTML and ARIA IDREF / IDREFS attributes, and supports adding custom attributes via <code>observe(root, { extraAttributes: [...] })</code>.
+          </p>
+
+          <div class="card">
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Attribute</th>
+                    <th scope="col">Cardinality</th>
+                    <th scope="col">Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>for</code> (on <code>&lt;label&gt;</code>)</td>
+                    <td>Single IDREF</td>
+                    <td><code>&lt;label for="$(+ input)"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>for</code> (on <code>&lt;output&gt;</code>)</td>
+                    <td>Space-separated IDREFS</td>
+                    <td><code>&lt;output for="$$.closest(form).find(input)"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>popovertarget</code></td>
+                    <td>Single IDREF</td>
+                    <td><code>&lt;button popovertarget="$.next"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>commandfor</code></td>
+                    <td>Single IDREF</td>
+                    <td><code>&lt;button commandfor="$.closest(dialog)" command="close"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>interestfor</code></td>
+                    <td>Single IDREF</td>
+                    <td><code>&lt;button interestfor="$.next([popover])"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>list</code></td>
+                    <td>Single IDREF</td>
+                    <td><code>&lt;input list="$.next(datalist)"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>form</code></td>
+                    <td>Single IDREF</td>
+                    <td><code>&lt;button form="$.prev(form)"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>anchor</code></td>
+                    <td>Single IDREF</td>
+                    <td><code>&lt;div anchor="$.prev(button)"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>aria-activedescendant</code>, <code>aria-errormessage</code></td>
+                    <td>Single IDREF</td>
+                    <td><code>&lt;input aria-errormessage="$.next(.error)"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>aria-labelledby</code>, <code>aria-describedby</code></td>
+                    <td>Space-separated IDREFS</td>
+                    <td><code>&lt;button aria-labelledby="$.self $.prev(p)"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>aria-controls</code>, <code>aria-owns</code>, <code>aria-details</code>, <code>aria-flowto</code></td>
+                    <td>Space-separated IDREFS</td>
+                    <td><code>&lt;button aria-controls="$$(.tab-panel)"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>headers</code></td>
+                    <td>Space-separated IDREFS</td>
+                    <td><code>&lt;td headers="$$.closest(table).find(th)"&gt;</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reactivity & Shadow DOM Section -->
+        <section id="reactivity">
+          <h2>Reactivity, IDs &amp; Shadow DOM</h2>
+          <p class="section-desc">
+            When the polyfill resolves <code>for="$(+ input)"</code> or <code>popovertarget="$.next"</code> into generated IDs, it stores the authored template in a <code>WeakMap</code> so live DOM changes stay synchronized.
+          </p>
+
+          <div class="card">
+            <ul style="margin-left: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.93rem;">
+              <li><strong>Existing IDs are preserved:</strong> Targets with an existing <code>id</code> keep it; only targets without an <code>id</code> receive a collision-free auto-generated ID (<code>sr-1</code>, <code>sr-2</code>, …).</li>
+              <li><strong>Reactive updates:</strong> A microtask-batched <code>MutationObserver</code> re-evaluates tracked templates whenever siblings are inserted/removed, target <code>id</code>s are renamed, or attributes like <code>class</code> change.</li>
+              <li><strong>Manual static overrides are respected:</strong> If JavaScript or DevTools replaces <code>for="sr-1"</code> with a plain static ID (e.g. <code>for="custom-id"</code>), <code>selectorrefs</code> detects the manual override and stops overwriting it. Setting a new <code>$(...)</code> or <code>$.*</code> value resumes tracking automatically.</li>
+              <li><strong>Shadow DOM support:</strong> Expressions always resolve within <code>element.getRootNode()</code>. Call <code>observe(this.shadowRoot)</code> in <code>connectedCallback()</code> and <code>observer.disconnect()</code> in <code>disconnectedCallback()</code>.</li>
+            </ul>
+
+            <div class="code-block">
+              <pre><code>import { observe } from 'selectorrefs';
+
+class MyCard extends HTMLElement {
+  connectedCallback() {
+    this._srObserver = observe(this.shadowRoot);
+  }
+  disconnectedCallback() {
+    this._srObserver?.disconnect();
+  }
+}</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- JavaScript API Section -->
+        <section id="javascript-api">
+          <h2>JavaScript API</h2>
+          <p class="section-desc">
+            Importing <code>selectorrefs</code> automatically observes <code>document</code>, and all core utilities are exported for programmatic use, Shadow DOM, and inspection.
+          </p>
+
+          <div class="card">
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Export</th>
+                    <th scope="col">Signature</th>
+                    <th scope="col">Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>observe</code></td>
+                    <td><code>observe(root?, { idPrefix?, attributes?, extraAttributes? })</code></td>
+                    <td>Starts observing a <code>Document</code>, <code>ShadowRoot</code>, or <code>Element</code> and returns a <code>SelectorRefsObserver</code> controller.</td>
+                  </tr>
+                  <tr>
+                    <td><code>update</code></td>
+                    <td><code>update(root?, options?)</code></td>
+                    <td>Synchronously scans and resolves all <code>$()</code>, <code>$$()</code>, <code>$.*</code>, and <code>$$.*</code> attributes within <code>root</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>applyToElement</code></td>
+                    <td><code>applyToElement(el, options?)</code></td>
+                    <td>Resolves and applies all selector reference attributes on a single element.</td>
+                  </tr>
+                  <tr>
+                    <td><code>getSelectorRef</code></td>
+                    <td><code>getSelectorRef(el, attrName)</code></td>
+                    <td>Returns the original authored expression stored for <code>(el, attrName)</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>resolveAttributeValue</code></td>
+                    <td><code>resolveAttributeValue(el, value, options?)</code></td>
+                    <td>Resolves a full attribute string (mixing static IDs, <code>$()</code>, <code>$$()</code>, <code>$.*</code>, <code>$$.*</code>) into <code>{ value, ids, elements, tokens }</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>resolveTarget</code> / <code>resolveTargets</code> / <code>resolveChain</code></td>
+                    <td><code>resolveTarget(el, expr)</code> / <code>resolveChain(el, steps)</code></td>
+                    <td>Programmatically resolve a CSS selector expression or parsed <code>$.*</code> traversal chain.</td>
+                  </tr>
+                  <tr>
+                    <td><code>parseAttributeValue</code></td>
+                    <td><code>parseAttributeValue(value)</code></td>
+                    <td>Tokenizes an attribute value into <code>id</code>, <code>selector</code> (<code>$()</code>/<code>$$()</code>), and <code>chain</code> (<code>$.*</code>/<code>$$.*</code>) tokens.</td>
+                  </tr>
+                  <tr>
+                    <td><code>defaultObserver</code></td>
+                    <td><code>SelectorRefsObserver | null</code></td>
+                    <td>The automatically created observer watching <code>document</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Examples -->
+        <section id="examples">
+          <h2>Examples</h2>
+
+          <!-- Example 1: Interactive Selector Playground -->
+          <section id="playground">
+            <h3>1. Interactive Selector Playground</h3>
+            <p class="section-desc">
+              Test any <code>$()</code>, <code>$$()</code>, <code>$.*</code>, or <code>$$.*</code> expression against the live DOM stage below. The highlighted row represents <code>$0</code> / <code>$.self</code> (carrying <code>aria-controls="..."</code>).
+            </p>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Live <code>$()</code>, <code>$$()</code> &amp; <code>$.*</code> Evaluator</span>
+                <span class="card-meta">aria-controls="..."</span>
+              </div>
+
+              <div class="field-group">
+                <label for="playground-selector-input">Attribute value on <code>$0</code>:</label>
+                <input id="playground-selector-input" class="selector-input" type="text" value="$(tr:has(~ $0))" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+
+              <div class="preset-buttons" aria-label="Selector presets">
+                <button type="button" class="btn" data-selector="$(#foo)">$(#foo)</button>
+                <button type="button" class="btn" data-selector="$($0)">$($0)</button>
+                <button type="button" class="btn" data-selector="$.self">$.self</button>
+                <button type="button" class="btn" data-selector="$.next">$.next</button>
+                <button type="button" class="btn" data-selector="$(+ *)">$(+ *)</button>
+                <button type="button" class="btn" data-selector="$.next(tr)">$.next(tr)</button>
+                <button type="button" class="btn" data-selector="$(~ tr)">$(~ tr)</button>
+                <button type="button" class="btn" data-selector="$.prev">$.prev</button>
+                <button type="button" class="btn" data-selector="$(:has(+ $0))">$(:has(+ $0))</button>
+                <button type="button" class="btn" data-selector="$.prev(tr)">$.prev(tr)</button>
+                <button type="button" class="btn" data-selector="$(tr:has(~ $0))">$(tr:has(~ $0))</button>
+                <button type="button" class="btn" data-selector="$.closest(table)">$.closest(table)</button>
+                <button type="button" class="btn" data-selector="$.find(td)">$.find(td)</button>
+                <button type="button" class="btn" data-selector="$.next.next">$.next.next</button>
+                <button type="button" class="btn" data-selector="$$.next">$$.next</button>
+                <button type="button" class="btn" data-selector="$$(~ tr)">$$(~ tr)</button>
+                <button type="button" class="btn" data-selector="$$(tr:has(~ $0))">$$(tr:has(~ $0))</button>
+                <button type="button" class="btn" data-selector="foo $.next(tr)">foo $.next(tr)</button>
+              </div>
+
+              <div class="playground-layout">
+                <div id="playground-stage" class="playground-stage">
+                  <div class="inspector-label" style="margin-top: 0;">Live DOM Stage</div>
+                  <table class="playground-table" id="playground-table">
+                    <tbody>
+                      <tr id="foo">
+                        <td>&lt;tr id="foo"&gt;</td>
+                        <td>Row 1 <span class="badge-slot"></span></td>
+                      </tr>
+                      <tr data-pg-row="2">
+                        <td>&lt;tr&gt;</td>
+                        <td>Row 2 (previous &lt;tr&gt;) <span class="badge-slot"></span></td>
+                      </tr>
+                      <tr id="playground-source-row" class="is-source" aria-controls="$(tr:has(~ $0))">
+                        <td>&lt;tr aria-controls="..."&gt;</td>
+                        <td><span class="pill-badge pill-source">$0 (Source)</span> <span class="badge-slot"></span></td>
+                      </tr>
+                      <tr data-pg-row="4">
+                        <td>&lt;tr&gt;</td>
+                        <td>Row 4 (next &lt;tr&gt;) <span class="badge-slot"></span></td>
+                      </tr>
+                      <tr data-pg-row="5">
+                        <td>&lt;tr&gt;</td>
+                        <td>Row 5 <span class="badge-slot"></span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div>
+                  <div class="inspector-label" style="margin-top: 0;">Parsed Tokens &amp; Resolution</div>
+                  <pre id="playground-json" class="inspector-box" style="margin-top: 0;"></pre>
+                  <div class="inspector-label">Live Generated DOM</div>
+                  <pre id="playground-dom" class="inspector-box" style="margin-top: 0;"></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Example 2: Form Labels, Datalists & Chained Multi-Target Outputs -->
+          <section id="example-forms">
+            <h3>2. Form Labels, Datalists &amp; Chained Outputs (<code>for</code>, <code>list</code>)</h3>
+            <p class="section-desc">
+              Pair labels, selects, datalists, and multi-target <code>&lt;output&gt;</code> elements without manual IDs—using fallback chains like <code>for="$(+ input, + select, + textarea)"</code>, <code>list="$.next(datalist)"</code>, and chained multi-match <code>for="$$.closest(form).find(input[type=range])"</code>.
+            </p>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Zero-ID Accessible Form Controls</span>
+                <span class="card-meta">for / list</span>
+              </div>
+
+              <form id="example-forms-demo" class="demo-no-submit">
+                <div class="demo-form-grid">
+                  <div class="field-group">
+                    <label for="$(+ input, + select, + textarea)">Country (uses <code>$(+ input, + select, + textarea)</code>):</label>
+                    <select name="country" autocomplete="country-name">
+                      <option value="BE">Belgium</option>
+                      <option value="NL">Netherlands</option>
+                      <option value="DE">Germany</option>
+                      <option value="US">United States</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="$.closest(.field-group).find(input)">Favorite Browser (uses <code>$.closest(.field-group).find(input)</code> &amp; <code>list="$.next(datalist)"</code>):</label>
+                    <input type="text" name="browser" list="$.next(datalist)" placeholder="Pick or type…">
+                    <datalist>
+                      <option value="Chrome"></option>
+                      <option value="Firefox"></option>
+                      <option value="Safari"></option>
+                      <option value="Edge"></option>
+                    </datalist>
+                  </div>
+                </div>
+                <div class="inline-check-row">
+                  <input type="checkbox" name="accept">
+                  <label for="$(:has(+ $0))">I agree to the terms (uses <code>for="$(:has(+ $0))"</code>)</label>
+                </div>
+              </form>
+
+              <div class="inspector-label">Live Generated Attributes</div>
+              <pre id="forms-dom-output" class="inspector-box" style="margin-top: 0;"></pre>
+
+              <div class="inspector-label">Chained Multi-Target <code>&lt;output for="$$.closest(form).find(input[type=range])"&gt;</code></div>
+              <form id="calc-demo-form" class="calc-form demo-no-submit">
+                <label for="$(+ input)">A:</label>
+                <input type="range" name="a" min="0" max="50" value="15">
+                <span>+</span>
+                <label for="$(+ input)">B:</label>
+                <input type="range" name="b" min="0" max="50" value="27">
+                <span>=</span>
+                <output for="$$.closest(form).find(input[type=range])">42</output>
+              </form>
+              <pre id="calc-dom-output" class="inspector-box"></pre>
+            </div>
+          </section>
+
+          <!-- Example 3: Popovers -->
+          <section id="example-popovers">
+            <h3>3. Popovers (<code>popovertarget</code>)</h3>
+            <p class="section-desc">
+              Toggle native HTML <code>[popover]</code> elements using <code>popovertarget="$.next"</code> or <code>popovertarget="$.next([popover])"</code> with zero manual IDs.
+            </p>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Declarative Popovers Without IDs</span>
+                <span class="card-meta">popovertarget="$.next"</span>
+              </div>
+
+              <div id="popovers-demo-stage" class="demo-popover-row">
+                <button type="button" class="btn btn-primary" popovertarget="$.next">
+                  Toggle Adjacent Popover (<code>$.next</code>)
+                </button>
+                <div popover class="demo-popover">
+                  <h4>Adjacent Popover</h4>
+                  <p>Targeted via <code>popovertarget="$.next"</code>. No manual <code>id</code> was written in the HTML!</p>
+                </div>
+
+                <button type="button" class="btn" popovertarget="$.next([popover])">
+                  Toggle Next Popover Across Sibling (<code>$.next([popover])</code>)
+                </button>
+                <span class="field-hint">(intervening span skipped)</span>
+                <div popover class="demo-popover">
+                  <h4>Skipped-Sibling Popover</h4>
+                  <p>Targeted via <code>popovertarget="$.next([popover])"</code>, skipping the helper text in between.</p>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <pre><code>&lt;button type="button" popovertarget="$.next"&gt;Toggle Popover&lt;/button&gt;
+&lt;div popover&gt;Hello from a zero-ID popover!&lt;/div&gt;</code></pre>
+              </div>
+
+              <div class="inspector-label">Live Generated DOM</div>
+              <pre id="popovers-dom-output" class="inspector-box" style="margin-top: 0;"></pre>
+            </div>
+          </section>
+
+          <!-- Example 4: Invoker Commands & Dialogs -->
+          <section id="example-invokers">
+            <h3>4. Invoker Commands &amp; Modal Dialogs (<code>commandfor</code>)</h3>
+            <p class="section-desc">
+              Pair HTML Invoker Commands (<code>commandfor</code> + <code>command</code>) with traversal helpers: open a sibling <code>&lt;dialog&gt;</code> via <code>commandfor="$.next(dialog)"</code> and close it from inside using <code>commandfor="$.closest(dialog)"</code>.
+            </p>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Zero-ID Modal Dialog &amp; Popover Invokers</span>
+                <span class="card-meta">commandfor="$.next(dialog)" / "$.closest(dialog)"</span>
+              </div>
+
+              <div id="invokers-demo-stage" class="demo-popover-row">
+                <button type="button" class="btn btn-primary" commandfor="$.next(dialog)" command="show-modal">
+                  Open Modal Dialog (<code>$.next(dialog)</code>)
+                </button>
+                <dialog class="demo-dialog">
+                  <h4>Zero-ID Modal Dialog</h4>
+                  <p>Opened with <code>commandfor="$.next(dialog)" command="show-modal"</code>. The button below closes this dialog with <code>commandfor="$.closest(dialog)" command="close"</code>.</p>
+                  <div class="dialog-actions">
+                    <button type="button" class="btn btn-primary" commandfor="$.closest(dialog)" command="close">
+                      Close Dialog (<code>$.closest(dialog)</code>)
+                    </button>
+                  </div>
+                </dialog>
+
+                <button type="button" class="btn" commandfor="$.next([popover])" command="toggle-popover">
+                  Toggle Popover via Command (<code>$.next([popover])</code>)
+                </button>
+                <div popover class="demo-popover">
+                  <h4>Invoker-Controlled Popover</h4>
+                  <p>Controlled declaratively via <code>commandfor="$.next([popover])"</code> and <code>command="toggle-popover"</code>.</p>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <pre><code>&lt;button type="button" commandfor="$.next(dialog)" command="show-modal"&gt;
+  Open Modal Dialog
+&lt;/button&gt;
+&lt;dialog&gt;
+  &lt;p&gt;Zero-ID dialog!&lt;/p&gt;
+  &lt;button type="button" commandfor="$.closest(dialog)" command="close"&gt;
+    Close
+  &lt;/button&gt;
+&lt;/dialog&gt;</code></pre>
+              </div>
+
+              <div class="inspector-label">Live Generated DOM</div>
+              <pre id="invokers-dom-output" class="inspector-box" style="margin-top: 0;"></pre>
+            </div>
+          </section>
+
+          <!-- Example 5: Tables & Relative Traversal -->
+          <section id="example-tables">
+            <h3>5. Tables &amp; Relative Traversal (<code>$.next(tr)</code>, <code>$$(~ tr)</code>, <code>$.prev(tr)</code>, <code>$(tr:has(~ $0))</code>)</h3>
+            <p class="section-desc">
+              Compare single-match and multi-match traversal across table rows—ensuring <code>$.prev(tr)</code> and <code>$(tr:has(~ $0))</code> pick the <em>immediately preceding</em> row while <code>$$(~ tr)</code> and <code>$$.next(tr)</code> collect <em>all</em> following rows.
+            </p>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Live Table Row Resolution</span>
+                <span class="card-meta">$() / $$() / $.* / $$.*</span>
+              </div>
+
+              <div class="data-table-wrapper">
+                <table id="example-tables-demo" class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Row</th>
+                      <th scope="col">Authored Attribute</th>
+                      <th scope="col">Expected Target(s)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-row-label="Row 1" aria-controls="$.next(tr)">
+                      <td>Row 1</td>
+                      <td><code>aria-controls="$.next(tr)"</code></td>
+                      <td>Row 2</td>
+                    </tr>
+                    <tr data-row-label="Row 2" aria-controls="$$(~ tr)">
+                      <td>Row 2</td>
+                      <td><code>aria-controls="$$(~ tr)"</code></td>
+                      <td>Row 3, Row 4 (all following siblings!)</td>
+                    </tr>
+                    <tr data-row-label="Row 3" aria-controls="$.prev(tr)">
+                      <td>Row 3</td>
+                      <td><code>aria-controls="$.prev(tr)"</code></td>
+                      <td>Row 2</td>
+                    </tr>
+                    <tr data-row-label="Row 4" aria-controls="$(tr:has(~ $0))">
+                      <td>Row 4</td>
+                      <td><code>aria-controls="$(tr:has(~ $0))"</code></td>
+                      <td>Row 3 (closest preceding sibling, not Row 1!)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="inspector-label">Live Resolution Audit</div>
+              <div class="data-table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Source Row</th>
+                      <th scope="col">Authored Template</th>
+                      <th scope="col">Resolved DOM Attribute</th>
+                      <th scope="col">Resolved Target(s)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tables-inspector-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Example 6: ARIA & Mixed IDREFS -->
+          <section id="example-aria">
+            <h3>6. ARIA &amp; Mixed Static + Dynamic IDREFS (<code>aria-labelledby</code>, <code>aria-describedby</code>)</h3>
+            <p class="section-desc">
+              Combine <code>$.*</code> helpers, <code>$()</code> / <code>$$()</code> selectors, and plain static IDs right inside ARIA IDREFS attributes—like disambiguating repeated "Edit" buttons with <code>aria-labelledby="$.self $.prev(p)"</code> or mixing a global rule ID with local field hints.
+            </p>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Accessible Disambiguation &amp; Mixed Static/Dynamic Hints</span>
+                <span class="card-meta">aria-labelledby / aria-describedby</span>
+              </div>
+
+              <div id="aria-demo-stage">
+                <div class="aria-demo-row">
+                  <p>Billing Address</p>
+                  <button type="button" class="btn" aria-labelledby="$.self $.prev(p)">Edit</button>
+                </div>
+                <div class="aria-demo-row">
+                  <p>Shipping Address</p>
+                  <button type="button" class="btn" aria-labelledby="$.self $.prev(p)">Edit</button>
+                </div>
+
+                <p id="global-username-rule" class="field-hint" style="margin-top: 1rem;">Global rule (<code>#global-username-rule</code>): Usernames must be unique.</p>
+
+                <div class="field-group" style="margin-top: 0.75rem;">
+                  <label for="$(+ input)">Username:</label>
+                  <input type="text" name="username" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="global-username-rule $(+ .field-hint) $$(~ .field-note)" placeholder="bramus">
+                  <span class="field-hint">3–20 lowercase characters.</span>
+                  <span class="field-note">Available!</span>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <pre><code>&lt;p&gt;Billing Address&lt;/p&gt;
+&lt;button type="button" aria-labelledby="$.self $.prev(p)"&gt;Edit&lt;/button&gt;
+
+&lt;!-- Mix static ID + $() + $$() in one attribute --&gt;
+&lt;input type="text" aria-describedby="global-username-rule $(+ .field-hint) $$(~ .field-note)"&gt;</code></pre>
+              </div>
+
+              <div class="inspector-label">Live Generated DOM</div>
+              <pre id="aria-dom-output" class="inspector-box" style="margin-top: 0;"></pre>
+            </div>
+          </section>
+
+          <!-- Example 7: Dynamic DOM & Shadow DOM -->
+          <section id="example-dynamic">
+            <h3>7. Dynamic DOM Mutations &amp; Shadow DOM</h3>
+            <p class="section-desc">
+              Templates are preserved in a <code>WeakMap</code> so <code>MutationObserver</code> keeps resolved IDs synchronized across appends, insertions, and ID renames—while gracefully stepping aside if you manually overwrite an attribute with a static ID.
+            </p>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Live Reactive Mutation Demo</span>
+                <span class="card-meta">MutationObserver + WeakMap templates</span>
+              </div>
+
+              <div class="preset-buttons">
+                <button type="button" class="btn btn-primary" id="btn-dynamic-append">+ Append Label &amp; Input</button>
+                <button type="button" class="btn" id="btn-dynamic-insert">Insert Input After First Label</button>
+                <button type="button" class="btn" id="btn-dynamic-rename">Rename First Input ID</button>
+                <button type="button" class="btn" id="btn-dynamic-static">Override with Static ID</button>
+              </div>
+
+              <div id="dynamic-status" class="status-log" role="status" aria-live="polite"></div>
+
+              <div id="dynamic-dom-stage" class="dynamic-stage">
+                <div class="dynamic-pair">
+                  <label for="$(+ input)">Dynamic Field #1:</label>
+                  <input type="text" name="dynamic_1" placeholder="Field #1">
+                </div>
+              </div>
+
+              <div class="inspector-label">Live Generated DOM</div>
+              <pre id="dynamic-dom-output" class="inspector-box" style="margin-top: 0;"></pre>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Shadow DOM Scoping</span>
+                <span class="card-meta">observe(this.shadowRoot)</span>
+              </div>
+              <shadow-selectorrefs-demo></shadow-selectorrefs-demo>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+
+</html>

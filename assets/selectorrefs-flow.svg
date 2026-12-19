@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" width="100%" height="100%" role="img" aria-label="How selectorrefs resolves $(), $$(), $.*, and $$.* expressions inside HTML IDREF attributes">
+  <rect fill="#f8fafc" x="0" y="0" width="1100" height="360" rx="12" />
+
+  <!-- Row 1: $() CSS relative selector -->
+  <rect fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" x="28" y="28" width="440" height="136" rx="10" />
+  <text font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="48" y="54">CSS SELECTOR REF</text>
+  <rect fill="#eff6ff" stroke="#2563eb" stroke-width="1.25" x="342" y="37" width="106" height="24" rx="12" />
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" x="395" y="53" text-anchor="middle" fill="#2563eb">$() / $$()</text>
+
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="48" y="96">
+    <tspan fill="#2563eb" font-weight="600">&lt;label</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">for</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"$(+ input)"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan><tspan>First Name:</tspan><tspan fill="#2563eb" font-weight="600">&lt;/label&gt;</tspan>
+  </text>
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="48" y="130">
+    <tspan fill="#2563eb" font-weight="600">&lt;input</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">type</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"text"</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">name</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"firstname"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan>
+  </text>
+
+  <!-- Arrow 1 -->
+  <line stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" x1="486" y1="96" x2="554" y2="96" />
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="544,86 556,96 544,106" />
+  <text font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="520" y="76" text-anchor="middle">POLYFILL</text>
+
+  <rect fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" x="574" y="28" width="498" height="136" rx="10" />
+  <text font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="594" y="54">RESOLVED LIVE DOM</text>
+  <rect fill="#ecfdf5" stroke="#059669" stroke-width="1.25" x="954" y="37" width="98" height="24" rx="12" />
+  <text font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" x="1003" y="53" text-anchor="middle" fill="#059669">Resolved</text>
+
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="594" y="96">
+    <tspan fill="#2563eb" font-weight="600">&lt;label</tspan><tspan> </tspan><tspan fill="#d97706" font-weight="700">for="sr-1"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan><tspan>First Name:</tspan><tspan fill="#2563eb" font-weight="600">&lt;/label&gt;</tspan>
+  </text>
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="594" y="130">
+    <tspan fill="#2563eb" font-weight="600">&lt;input</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">type</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"text"</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">name</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"firstname"</tspan><tspan> </tspan><tspan fill="#d97706" font-weight="700">id="sr-1"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan>
+  </text>
+  <path fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5 4" d="M 692 102 C 692 114, 932 110, 932 118" />
+
+  <!-- Row 2: $.* and $$.* traversal & chaining -->
+  <rect fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" x="28" y="196" width="440" height="136" rx="10" />
+  <text font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="48" y="222">TRAVERSAL HELPERS &amp; CHAINING</text>
+  <rect fill="#fffbeb" stroke="#d97706" stroke-width="1.25" x="342" y="205" width="106" height="24" rx="12" />
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" x="395" y="221" text-anchor="middle" fill="#d97706">$.* / $$.*</text>
+
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="48" y="264">
+    <tspan fill="#2563eb" font-weight="600">&lt;button</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">popovertarget</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"$.next"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan><tspan>Menu</tspan><tspan fill="#2563eb" font-weight="600">&lt;/button&gt;</tspan>
+  </text>
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="48" y="298">
+    <tspan fill="#2563eb" font-weight="600">&lt;output</tspan><tspan> </tspan><tspan fill="#7c3aed" font-weight="600">for</tspan><tspan>=</tspan><tspan fill="#059669" font-weight="600">"$$.closest(form).find(input)"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan>
+  </text>
+
+  <!-- Arrow 2 -->
+  <line stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" x1="486" y1="264" x2="554" y2="264" />
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="544,254 556,264 544,274" />
+  <text font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="520" y="244" text-anchor="middle">POLYFILL</text>
+
+  <rect fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" x="574" y="196" width="498" height="136" rx="10" />
+  <text font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" x="594" y="222">RESOLVED LIVE DOM</text>
+  <rect fill="#ecfdf5" stroke="#059669" stroke-width="1.25" x="954" y="205" width="98" height="24" rx="12" />
+  <text font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" x="1003" y="221" text-anchor="middle" fill="#059669">Resolved</text>
+
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="594" y="264">
+    <tspan fill="#2563eb" font-weight="600">&lt;button</tspan><tspan> </tspan><tspan fill="#d97706" font-weight="700">popovertarget="sr-2"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan><tspan>Menu</tspan><tspan fill="#2563eb" font-weight="600">&lt;/button&gt;</tspan>
+  </text>
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#0f172a" x="594" y="298">
+    <tspan fill="#2563eb" font-weight="600">&lt;output</tspan><tspan> </tspan><tspan fill="#d97706" font-weight="700">for="sr-3 sr-4"</tspan><tspan fill="#2563eb" font-weight="600">&gt;</tspan><tspan>42</tspan><tspan fill="#2563eb" font-weight="600">&lt;/output&gt;</tspan>
+  </text>
+</svg>
